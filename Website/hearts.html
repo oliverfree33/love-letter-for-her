@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Love in Every Language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+:root { --w1: #b0305a; --w2: #8a4fb3; --w3: #c2386c; --w4: #6f4aa0; --w5: #d0608f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --w1: #ff8aa8; --w2: #c9a8ff; --w3: #ff9db9; --w4: #f0e8f4; --w5: #e3b8ff; }
+}
+:root[data-theme="dark"] { --w1: #ff8aa8; --w2: #c9a8ff; --w3: #ff9db9; --w4: #f0e8f4; --w5: #e3b8ff; }
+
+body.hearts {
+  padding-block: 0; min-height: 0;
+  height: 100vh; height: 100dvh;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  animation: hp-fade 0.6s ease both;
+}
+body.hearts.leaving { animation: hp-out 0.35s ease both; }
+@keyframes hp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hp-out { from { opacity: 1; } to { opacity: 0; } }
+
+.heart-canvas { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+.hp-top, .hp-bottom { position: relative; z-index: 3; pointer-events: none; }
+.hp-top a, .hp-bottom button { pointer-events: auto; }
+.hp-top { display: flex; flex-direction: column; align-items: center; padding-top: calc(0.75rem + env(safe-area-inset-top, 0px)); }
+.hp-top .back { align-self: flex-start; margin: 0; text-decoration: none; }
+.hp-title {
+  margin: 0.3rem 0 0; text-align: center;
+  font-family: var(--font-hand); font-size: clamp(2rem, 7.5vw, 3rem); font-weight: 700; line-height: 1.05;
+  color: var(--accent);
+  animation: rise 1s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hp-sub {
+  margin: 0.2rem 0 0; text-align: center; max-width: 30ch;
+  font-size: 0.95rem; line-height: 1.4; color: var(--muted);
+  animation: rise 1s 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hp-bottom { margin-top: auto; text-align: center; padding-bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px)); }
+.hp-word { margin: 0; min-height: 2.9rem; font-family: var(--font-hand); font-size: 2.4rem; font-weight: 700; line-height: 1.2; color: var(--accent); overflow-wrap: anywhere; }
+.hp-word.pop { animation: rise 0.35s ease both; }
+.hp-lang { margin: 0.1rem 0 0.7rem; min-height: 1.3rem; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.hp-lang.is-hint { font-family: var(--font-hand); font-size: 1.35rem; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+.hp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.hp-actions .back { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (max-height: 560px) { .hp-sub { display: none; } .hp-word { font-size: 1.8rem; min-height: 2.2rem; } .hp-title { font-size: 1.7rem; } }
+</style>
+</head>
+<body class="hearts">
+
+<!-- The same slow pink and purple glow as the rest of the site. -->
+<div class="ambient" aria-hidden="true"><div class="glow"></div></div>
+
+<!-- The heart is drawn here (hearts.js). It fills the whole screen so the words can drift in from anywhere. -->
+<canvas class="heart-canvas" id="heart" aria-hidden="true"></canvas>
+
+<header class="hp-top" id="hpTop">
+  <a class="back" id="backLink" href="index.html?open">&larr; Back to the letter</a>
+  <h1 class="hp-title">I love you, in every language</h1>
+  <p class="hp-sub">The same three words, wherever you are in the world.</p>
+</header>
+
+<footer class="hp-bottom" id="hpBottom">
+  <div aria-live="polite">
+    <p class="hp-word" id="hpWord" dir="auto"></p>
+    <p class="hp-lang is-hint" id="hpLang">Tap a word to meet its language. Hover or drag across the heart to scatter it.</p>
+  </div>
+  <div class="hp-actions">
+    <button class="back" type="button" id="pickBtn">Surprise me</button>
+    <button class="back" type="button" id="againBtn">Replay</button>
+  </div>
+</footer>
+
+<!-- The same words as a plain list, for screen readers (the canvas is just a picture). -->
+<ul class="sr-only" id="hpList" aria-label="I love you in many languages"></ul>
+
+<script src="hearts.js"></script>
+</body>
+</html>

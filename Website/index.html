@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Letter For You</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+
+<script>document.documentElement.classList.add("js");</script>
+
+</head>
+<body>
+
+<div class="ambient" id="ambient" aria-hidden="true">
+  <div class="glow"></div>
+  <canvas id="petals"></canvas>
+</div>
+
+<canvas class="plane-layer" id="plane" aria-hidden="true"></canvas>
+
+<main class="stage">
+
+  <div class="envelope-wrap" id="envelopeWrap">
+    <button class="envelope" id="envelope" type="button" aria-label="Open the letter" aria-expanded="false">
+      <span class="env-back"></span>
+      <span class="env-letter"></span>
+      <span class="env-front"></span>
+      <span class="env-to">For you</span>
+      <span class="env-flap"></span>
+      <span class="env-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2 0 3.5 1.1 5.4 3.1 1.9-2 3.4-3.1 5.4-3.1 3.6 0 5.7 3.8 4.2 7.3C19.500 16.400 12 21 12 21z"/></svg></span>
+    </button>
+    <p class="hint">Tap the seal to open</p>
+  </div>
+
+  <div class="reveal" id="reveal">
+    <div id="home">
+    <article class="letter" id="letter" tabindex="-1">
+      <p>My love,</p>
+      <p>I made this little website for you because I wanted to create something a bit different. Somewhere that holds little pieces of us, things that remind me of you, and memories that I never want to forget.</p>
+      <p>It's not anything particularly extravagant, but I wanted to put time and effort into making something that's yours. Somewhere you can come back to whenever you want, and hopefully find something that makes you smile.</p>
+      <p>There are lots of little things in here, and I'm sure there will be plenty more to add as time goes on. After all, we're still making memories, and I want this to be something that grows alongside us.</p>
+      <p>I know I never expressed how much you really meant to me and how much you helped me get through things you woulnd't understand. I just want to thank you so you understand how grateful I am for having you in my life.</p>
+      <p>I hope you love it as much as I loved making it for you.</p>
+      <p class="sign">Yours, always</p>
+    </article>
+
+    <section class="together" id="together" aria-label="Time together">
+      <p class="together-label">Together for</p>
+      <p class="together-main" id="togetherMain">Since 22 August 2026</p>
+      <p class="together-sub" id="togetherSub"></p>
+    </section>
+
+    <figure class="doodle" aria-label="A stick figure walks over and hands a bouquet of flowers to a stick woman">
+      <svg viewBox="0 0 340 190" role="img" aria-hidden="true">
+        <g class="scene">
+          <line class="ground" x1="12" y1="171" x2="328" y2="171"/>
+
+          <g transform="translate(45,0)">
+            <g class="man">
+              <circle cx="0" cy="92" r="11"/>
+              <line x1="0" y1="103" x2="0" y2="135"/>
+              <g transform="translate(0,135)"><g class="legA"><line x1="0" y1="0" x2="0" y2="35"/></g></g>
+              <g transform="translate(0,135)"><g class="legB"><line x1="0" y1="0" x2="0" y2="35"/></g></g>
+              <g transform="translate(0,112)"><g class="m-arm-back"><line x1="0" y1="0" x2="0" y2="26"/></g></g>
+              <g transform="translate(0,112)"><g class="m-arm"><line x1="0" y1="0" x2="0" y2="26"/></g></g>
+              <g class="bouquet m-bouquet">
+                <path class="wrap" d="M0 3 L-8 -11 L8 -11 Z"/>
+                <circle class="f1" cx="-6" cy="-17" r="4.5"/><circle class="f2" cx="0" cy="-21" r="4.5"/><circle class="f3" cx="6" cy="-17" r="4.5"/>
+              </g>
+            </g>
+          </g>
+
+          <g transform="translate(290,0)">
+            <g class="woman">
+              <circle cx="0" cy="92" r="11"/>
+              <g class="hat"><line x1="-13" y1="81" x2="13" y2="81"/><rect x="-7" y="64" width="14" height="17" rx="1"/><line class="band" x1="-7" y1="77" x2="7" y2="77"/></g>
+              <line x1="0" y1="103" x2="0" y2="116"/>
+              <path class="dress" d="M0 112 L-16 150 L16 150 Z"/>
+              <line x1="-5" y1="150" x2="-5" y2="170"/><line x1="5" y1="150" x2="5" y2="170"/>
+              <g transform="translate(0,112)"><g class="w-arm-back"><line x1="0" y1="0" x2="0" y2="26"/></g></g>
+              <g transform="translate(0,112)"><g class="w-arm"><line x1="0" y1="0" x2="0" y2="26"/></g></g>
+              <g class="bouquet w-bouquet">
+                <path class="wrap" d="M0 3 L-8 -11 L8 -11 Z"/>
+                <circle class="f1" cx="-6" cy="-17" r="4.5"/><circle class="f2" cx="0" cy="-21" r="4.5"/><circle class="f3" cx="6" cy="-17" r="4.5"/>
+              </g>
+            </g>
+          </g>
+
+          <g transform="translate(262,70)"><path class="heart h1" d="M0 5 C-10 -2 -6 -11 0 -6 C6 -11 10 -2 0 5Z"/></g>
+          <g transform="translate(246,76)"><path class="heart h2" d="M0 5 C-10 -2 -6 -11 0 -6 C6 -11 10 -2 0 5Z"/></g>
+          <g transform="translate(277,74)"><path class="heart h3" d="M0 5 C-10 -2 -6 -11 0 -6 C6 -11 10 -2 0 5Z"/></g>
+        </g>
+      </svg>
+    </figure>
+
+    <nav class="jump" aria-label="Jump to a topic">
+      <span class="jump-label">Where shall we start?</span>
+      <button class="jump-btn" type="button" data-target="films">Films</button>
+      <button class="jump-btn" type="button" data-target="music">Music</button>
+      <button class="jump-btn" type="button" data-target="tv">TV shows</button>
+      <button class="jump-btn" type="button" data-target="little">Little things</button>
+      <button class="jump-btn" type="button" data-target="dates">Dates</button>
+      <button class="jump-btn" type="button" data-target="letters">Letters</button>
+      <a class="jump-btn" id="heartsLink" href="hearts.html">Love in Every Language</a>
+    </nav>
+    </div>
+
+    <section class="favs" id="favs" aria-labelledby="favsTitle" hidden>
+      <button class="back" id="backBtn" type="button">&larr; Back to the letter</button>
+      <h2 id="favsTitle">Things I love</h2>
+
+      <div class="tabs" role="tablist" aria-label="Categories">
+        <button class="tab" role="tab" id="tab-films" aria-controls="panel-films" aria-selected="true" type="button">Films</button>
+        <button class="tab" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="false" tabindex="-1" type="button">Music</button>
+        <button class="tab" role="tab" id="tab-tv" aria-controls="panel-tv" aria-selected="false" tabindex="-1" type="button">TV shows</button>
+        <button class="tab" role="tab" id="tab-little" aria-controls="panel-little" aria-selected="false" tabindex="-1" type="button">Little things</button>
+        <button class="tab" role="tab" id="tab-dates" aria-controls="panel-dates" aria-selected="false" tabindex="-1" type="button">Dates</button>
+        <button class="tab" role="tab" id="tab-letters" aria-controls="panel-letters" aria-selected="false" tabindex="-1" type="button">Letters</button>
+      </div>
+
+      <div class="panel active" role="tabpanel" id="panel-films" aria-labelledby="tab-films">
+        <ul>
+          <li>
+            <details class="note info" name="films" data-film>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">Your favourite film</span>
+                  <span class="note-sub">Moulin Rouge! · 2001 · Drama, Musical, Romance</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="film-detail">
+                  <a class="poster" href="https://www.disneyplus.com/en-gb/browse/entity-b96f5516-8161-4075-9780-6fa06f989ba3" target="_blank" rel="noopener" aria-label="Open Moulin Rouge! on IMDb">
+                    <img src="images/moulin-rouge.jpg" alt="Poster for Moulin Rouge!">
+                  </a>
+                  <dl class="facts">
+                    <div><dt>Film</dt><dd>Moulin Rouge!</dd></div>
+                    <div><dt>Year</dt><dd>2001</dd></div>
+                    <div><dt>Genre</dt><dd>Drama, Musical, Romance</dd></div>
+                    <div><dt>IMDb rating</dt><dd class="rating">7.6 / 10</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Why I love it.</strong> Because it matters to you. The way you would quote continously while knowing I would not catch any reference made me realise how precious some particular small things are.
+                <p><strong>Favourite moment.</strong> I gave it a watch and I would obviously have to say the dancing scene during the remix of the can can.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="note info" name="films" data-film>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">My favourite film we watched together</span>
+                  <span class="note-sub">Tangled · 2010 · Animation, Adventure, Musical</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="film-detail">
+                  <a class="poster" href="https://www.disneyplus.com/en-gb/browse/entity-197d29a0-7a57-4eca-afa9-da1c050c5abe" target="_blank" rel="noopener" aria-label="Open Tangled on IMDb">
+                    <img src="images/tangled.jpg" alt="Poster for Tangled">
+                  </a>
+                  <dl class="facts">
+                    <div><dt>Film</dt><dd>Tangled</dd></div>
+                    <div><dt>Year</dt><dd>2010</dd></div>
+                    <div><dt>Genre</dt><dd>Animation, Adventure, Musical</dd></div>
+                    <div><dt>IMDb rating</dt><dd class="rating">7.7 / 10</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Why I loved it.</strong> Watching it on Scener while on call and I would occasionally look over and see you singing along to the songs, knowing all of the words</p>
+                <p><strong>Favourite moment.</strong> When it was Repunzel's birthday and she saw the sky lanterns flying up and how happy you looked watching it.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="note info" name="films" data-film>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">One that reminds me of you</span>
+                  <span class="note-sub">Hamilton · 2020 · Biography, Drama, Musical</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="film-detail">
+                  <a class="poster" href="https://www.disneyplus.com/en-gb/browse/entity-f7f12d79-cfbe-4eb4-b275-091fd34b6dde" target="_blank" rel="noopener" aria-label="Open Hamilton on IMDb">
+                    <img src="images/hamilton.jpg" alt="Poster for Hamilton">
+                  </a>
+                  <dl class="facts">
+                    <div><dt>Film</dt><dd>Hamilton</dd></div>
+                    <div><dt>Year</dt><dd>2020</dd></div>
+                    <div><dt>Genre</dt><dd>Biography, Drama, Musical</dd></div>
+                    <div><dt>IMDb rating</dt><dd class="rating">8.3 / 10</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Why it reminds me of you.</strong> You have such extraordinary taste and while i've never watched it, anytime it was ever mentioned I would immediately think of you.</p>
+                <p><strong>The part that is you.</strong> For some reason Hamilton always made me think of top hats which of course corellates perfectly to you.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="note info" name="films" data-film>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">One I want to watch with you</span>
+                  <span class="note-sub">Flipped · 2010 · Comedy, Drama, Romance</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="film-detail">
+                  <a class="poster" href="https://www.primevideo.com/" target="_blank" rel="noopener" aria-label="Open Flipped on IMDb">
+                    <img src="images/flipped.jpg" alt="Poster for Flipped">
+                  </a>
+                  <dl class="facts">
+                    <div><dt>Film</dt><dd>Flipped</dd></div>
+                    <div><dt>Year</dt><dd>2010</dd></div>
+                    <div><dt>Genre</dt><dd>Comedy, Drama, Romance</dd></div>
+                    <div><dt>IMDb rating</dt><dd class="rating">7.7 / 10</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Why I picked it.</strong> I've heard alot about it including how it shows two neighbours falling in love while young.</p>
+                <p><strong>What I am looking forward to.</strong> Being able to watch it with you and watch your reaction while everything happens.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="note info" name="films" data-film>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">One that reminds me of us</span>
+                  <span class="note-sub">WALL·E · 2008 · Animation, Adventure, Family</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="film-detail">
+                  <a class="poster" href="https://www.disneyplus.com/en-gb/browse/entity-280395a4-d5ef-4dd0-bd09-d91c31593d3d" target="_blank" rel="noopener" aria-label="Open WALL·E on IMDb">
+                    <img src="images/wall-e.jpg" alt="Poster for WALL·E">
+                  </a>
+                  <dl class="facts">
+                    <div><dt>Film</dt><dd>WALL·E</dd></div>
+                    <div><dt>Year</dt><dd>2008</dd></div>
+                    <div><dt>Genre</dt><dd>Animation, Adventure, Family</dd></div>
+                    <div><dt>IMDb rating</dt><dd class="rating">8.4 / 10</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Why it reminds me of us.</strong> Well it's the classic love story of Wall-E and EVE. It reminds me of us because it's a story about finding someone who makes my world feel less lonely and more complete.</p>
+                <p><strong>The part that is us.</strong> The raw unconditional love between them, and because I love the fat people in the flying wheelchairs.</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-music" aria-labelledby="tab-music" tabindex="0">
+
+        <ul>
+          <li>
+            <details class="note info" name="songs" data-song>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">Your favorite song</span>
+                  <span class="note-sub">Kissing in Cars · Pierce The Veil · 2010</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="music-detail">
+                  <div class="artwork">
+                    <img src="images/kissing-in-cars.jpg" alt="Album artwork for Kissing in Cars by Pierce The Veil">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Song</dt><dd data-field="song">Kissing in Cars</dd></div>
+                    <div><dt>Artist</dt><dd data-field="artist">Pierce The Veil</dd></div>
+                    <div><dt>Album</dt><dd>Selfish Machines (bonus track)</dd></div>
+                    <div><dt>Year</dt><dd data-field="year">2010</dd></div>
+                    <div><dt>Genre</dt><dd>Post-hardcore, Emo</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Why I picked it.</strong> Your enthusiasm for Pierce The Veil song made it a perfect choice. It being one of the first songs that you introduced me to, opening me up to your amazing music taste and honestly i've listened to it so many times since.</p>
+                <p><strong>What it means to me.</strong> It being a sing that you introduced me to makes it special because everytime I listen to it, it reminds me of our time together and makes me think of things that you love.</p>
+                <div class="spotify-embed"></div>
+                <a class="song-link" href="https://open.spotify.com/track/21n769QrJtrmN0pXuBkYOm" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="note info" name="songs" data-song>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">Our song</span>
+                  <span class="note-sub">Sugar, We're Goin Down · Fall Out Boy · 2005</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="music-detail">
+                  <div class="artwork">
+                    <img src="images/sugar-were-goin-down.jpg" alt="Album artwork for Sugar, We're Goin Down by Fall Out Boy">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Song</dt><dd data-field="song">Sugar, We're Goin Down</dd></div>
+                    <div><dt>Artist</dt><dd data-field="artist">Fall Out Boy</dd></div>
+                    <div><dt>Album</dt><dd>From Under the Cork Tree</dd></div>
+                    <div><dt>Year</dt><dd data-field="year">2005</dd></div>
+                    <div><dt>Genre</dt><dd>Pop-punk, Emo</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Why I picked it.</strong> Obviously I know that you love Fall Out Boy and this is my favourite song of theres so I thought it fit perfectly. It's one where we both know word for word and the sort of thing we'd sing for karaoke or car-pool karaoke like nobody is watching.</p>
+                <p><strong>What it means to me.</strong> It being one of your favourite bands obviously makes it important to me, I just hope someday we can go to a Fall Out Boy concert together because I know how much you'd enjoy that.</p>
+                <div class="spotify-embed"></div>
+                <a class="song-link" href="https://open.spotify.com/track/2TfSHkHiFO4gRztVIkggkE" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="note info" name="songs" data-song>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">One that reminds me of you</span>
+                  <span class="note-sub">Nine in the Afternoon · Panic! At The Disco · 2008</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="music-detail">
+                  <div class="artwork">
+                    <img src="images/nine-in-the-afternoon.jpg" alt="Album artwork for Nine in the Afternoon by Panic! At The Disco">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Song</dt><dd data-field="song">Nine in the Afternoon</dd></div>
+                    <div><dt>Artist</dt><dd data-field="artist">Panic! At The Disco</dd></div>
+                    <div><dt>Album</dt><dd>Pretty. Odd.</dd></div>
+                    <div><dt>Year</dt><dd data-field="year">2008</dd></div>
+                    <div><dt>Genre</dt><dd>Pop rock, Baroque pop</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Why I picked it.</strong> I've always loved this song and I know how much you love Panic! At The Disco and songs about yearning. It makes me think about all the happy times we've had together and how peaceful and comfortable life is with you.</p>
+                <p><strong>What it means to me.</strong> This song reminds me of those times I would spend looking in your eyes and how being happy with the person i'm with is more than enough.</p>
+                <div class="spotify-embed"></div>
+                <a class="song-link" href="https://open.spotify.com/track/59kTVUKhpcFw9zMLPSbFvH" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="note info" name="songs" data-song>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">One that reminds me of us</span>
+                  <span class="note-sub">Far Away · Nickelback · 2005</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="music-detail">
+                  <div class="artwork">
+                    <img src="images/far-away.jpg" alt="Album artwork for Far Away by Nickelback">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Song</dt><dd data-field="song">Far Away</dd></div>
+                    <div><dt>Artist</dt><dd data-field="artist">Nickelback</dd></div>
+                    <div><dt>Album</dt><dd>All the Right Reasons</dd></div>
+                    <div><dt>Year</dt><dd data-field="year">2005</dd></div>
+                    <div><dt>Genre</dt><dd>Soft rock</dd></div>
+                  </dl>
+                </div>
+		<p><strong>Why I picked it.</strong> This meaning is quite literal because of the distance we have to face everyday, but it helps me to think about the amazing things we can do together for Christmas.</p>
+                <p><strong>What it means to me.</strong> Well Nickelback has always been a band that I enjoy so I figured it had to be included, especially since the meaning fits so well with our situation.</p>
+                <div class="spotify-embed"></div>
+                <a class="song-link" href="https://open.spotify.com/track/0ADZ5dmXhlfzjMw6lefoPl" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="note info" name="songs" data-song>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">A song I want you to listen to</span>
+                  <span class="note-sub">Month of May · Downtown Singapore · 2005</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="music-detail">
+                  <div class="artwork">
+                    <img src="images/month-of-may.jpg" alt="Album artwork for Month of May by Downtown Singapore">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Song</dt><dd data-field="song">Month of May</dd></div>
+                    <div><dt>Artist</dt><dd data-field="artist">Downtown Singapore</dd></div>
+                    <div><dt>Album</dt><dd>Understanding a Guarantee (EP)</dd></div>
+                    <div><dt>Year</dt><dd data-field="year">2005</dd></div>
+                    <div><dt>Genre</dt><dd>Emo, Post-hardcore</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Why I picked it.</strong> I honestly think you will love this song because it's very similar to your music taste and has an emo touch. I found this song a while ago and I listen to it all the time so I couldn't help but share it.</p>
+                <p><strong>Why I wanted you to hear it.</strong> One of my all-time favourites and I know you will enjoy it too so I hope you love it and listen to it as much as I do.</p>
+                <div class="spotify-embed"></div>
+                <a class="song-link" href="https://open.spotify.com/track/2riP9lxqf7fF22996cpMCj" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
+              </div>
+            </details>
+          </li>
+
+          <li>
+            <details class="note info" name="songs" data-song>
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">My favourite that you introduced me to</span>
+                  <span class="note-sub">You And Me · Lifehouse · 2005</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="music-detail">
+                  <div class="artwork">
+                    <img src="images/you-and-me.jpg" alt="Album artwork for You and Me by Lifehouse">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Song</dt><dd data-field="song">You and Me</dd></div>
+                    <div><dt>Artist</dt><dd data-field="artist">Lifehouse</dd></div>
+                    <div><dt>Album</dt><dd>Lifehouse (2005)</dd></div>
+                    <div><dt>Year</dt><dd data-field="year">2005</dd></div>
+                    <div><dt>Genre</dt><dd>Soft rock</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Why I picked it.</strong> I honestly think you will love this song because it's very similar to your music taste and has an emo touch. I found this song a while ago and I listen to it all the time so I couldn't help but share it.</p>
+                <p><strong>Why I wanted you to hear it.</strong> One of my all-time favourites and I know you will enjoy it too so I hope you love it and listen to it as much as I do.</p>
+                <div class="spotify-embed"></div>
+                <a class="song-link" href="https://open.spotify.com/track/0815caqt2Lytro5EIzMufT" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-tv" aria-labelledby="tab-tv" tabindex="0">
+        <section class="tv-cat">
+          <h3 class="tv-cat-title">Your Comfort Show ❤️</h3>
+          <ul>
+          <li>
+            <details class="note info" name="shows">
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">New Girl</span>
+                  <span class="note-sub">New Girl · 2011–2018 · Sitcom, Comedy</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="film-detail">
+                  <div class="poster">
+                    <img src="images/tv/new-girl.jpg" alt="Poster for New Girl">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Show</dt><dd>New Girl</dd></div>
+                    <div><dt>Years</dt><dd>2011–2018</dd></div>
+                    <div><dt>Seasons</dt><dd>7</dd></div>
+                    <div><dt>Genre</dt><dd>Sitcom, Comedy</dd></div>
+                  </dl>
+                </div>
+                <p><strong>The show.</strong> Well, Jess Day is the main character and I am so glad you introduced me to this show. I love watching it every night and then talking to you about it and referencing things i'm seeing, especially Schmidt and how we always say, 'Shame Shame I know your name'. Obviously he is my favourite character.</p>
+                <p><strong>Why I love watching it with you.</strong> <span class="ph"> Because of the fact it is your comfort show and you always watch it and love it so much I just love feeling apart of your life and experiencing things you love.</span></p>
+              </div>
+            </details>
+          </li>
+          </ul>
+        </section>
+        <section class="tv-cat">
+          <h3 class="tv-cat-title">One I Want to Watch With You 🍿</h3>
+          <ul>
+          <li>
+            <details class="note info" name="shows">
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">The Office (US)</span>
+                  <span class="note-sub">The Office · 2005–2013 · Mockumentary, Sitcom</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="film-detail">
+                  <div class="poster">
+                    <img src="images/tv/the-office.jpg" alt="Poster for The Office (US)">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Show</dt><dd>The Office (US)</dd></div>
+                    <div><dt>Years</dt><dd>2005–2013</dd></div>
+                    <div><dt>Seasons</dt><dd>9</dd></div>
+                    <div><dt>Genre</dt><dd>Mockumentary, Sitcom</dd></div>
+                  </dl>
+                </div>
+                <p><strong>The show.</strong> The main story is about how Jim spends the first few seasons yearning over Pam while she is engaged, now obviously you aren't engaged but I relate to it because of how much I enjoy you and the little things in my life and how grateful I am to have you.</p>
+                <p><strong>Why I want us to watch it together.</strong> <span class="ph"> Because it is my favourite TV show and I know you only watched the first episode but I honestly think it's a great show and that you will love it as much as me.</span></p>
+              </div>
+            </details>
+          </li>
+          </ul>
+        </section>
+        <section class="tv-cat">
+          <h3 class="tv-cat-title">One That Reminds Me of You</h3>
+          <ul>
+          <li>
+            <details class="note info" name="shows">
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">Brooklyn Nine-Nine</span>
+                  <span class="note-sub">Brooklyn Nine-Nine · 2013–2021 · Police sitcom, Comedy</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="film-detail">
+                  <div class="poster">
+                    <img src="images/tv/brooklyn-nine-nine.jpg" alt="Poster for Brooklyn Nine-Nine">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Show</dt><dd>Brooklyn Nine-Nine</dd></div>
+                    <div><dt>Years</dt><dd>2013–2021</dd></div>
+                    <div><dt>Seasons</dt><dd>8</dd></div>
+                    <div><dt>Genre</dt><dd>Police sitcom, Comedy</dd></div>
+                  </dl>
+                </div>
+                <p><strong>The show.</strong> This is similar but it reminds me of how Jake Peralta yearns and learns all of the little things about Amy, and I know its a fictional show but I wish to give you the love these characters give their partners to show you just how much I love you.</p>
+                <p><strong>What reminds me of you.</strong> <span class="ph"> Honestly you remind me of Rosa Diaz because of how cool she is and how she has an awesome sense of fashion and she is still put to shame by you.</span></p>
+              </div>
+            </details>
+          </li>
+          </ul>
+        </section>
+        <section class="tv-cat">
+          <h3 class="tv-cat-title">Our Next Obsession</h3>
+          <ul>
+          <li>
+            <details class="note info" name="shows">
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">The Rookie</span>
+                  <span class="note-sub">The Rookie · 2018–present · Crime drama</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="film-detail">
+                  <div class="poster">
+                    <img src="images/tv/the-rookie.jpg" alt="Poster for The Rookie">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Show</dt><dd>The Rookie</dd></div>
+                    <div><dt>Years</dt><dd>2018–present</dd></div>
+                    <div><dt>Genre</dt><dd>Crime drama, Action</dd></div>
+                    <div><dt>Starring</dt><dd>Nathan Fillion</dd></div>
+                  </dl>
+                </div>
+                <p><strong>The show.</strong> I haven't watched this yet but we always sing Daddy Cop so I think we'll love this, I also know how much you love and are watching 9.1.1 at the moment so it may be similar for us to enjoy.</p>
+                <p><strong>Why I think we would get hooked.</strong> <span class="ph"> If we were to watch it together, we can't be blamed for larping the Daddy Cop song because we actually watched it.</span></p>
+              </div>
+            </details>
+          </li>
+          </ul>
+        </section>
+        <section class="tv-cat">
+          <h3 class="tv-cat-title">If You Were a TV Character</h3>
+          <ul>
+          <li>
+            <details class="note info" name="shows">
+              <summary>
+                <span class="note-head">
+                  <span class="note-title">Ella Lopez</span>
+                  <span class="note-sub">Ella Lopez · Lucifer</span>
+                </span>
+              </summary>
+              <div class="note-body">
+                <div class="film-detail">
+                  <div class="poster">
+                    <img src="images/tv/ella-lopez.jpg" alt="Image of Ella Lopez from Lucifer">
+                  </div>
+                  <dl class="facts">
+                    <div><dt>Character</dt><dd>Ella Lopez</dd></div>
+                    <div><dt>Show</dt><dd>Lucifer (2016–2021)</dd></div>
+                    <div><dt>Played by</dt><dd>Aimee Garcia</dd></div>
+                    <div><dt>Job</dt><dd>Forensic scientist, LAPD</dd></div>
+                  </dl>
+                </div>
+                <p><strong>Her personality.</strong> Ella's entire point in the show is she has a unique way of loving everyone and forgiving everyone no matter what, and this reminds me of you because you truly are the most empathetic person I know and I love that about you.</p>
+                <p><strong>Why she reminds me of you.</strong> <span class="ph"> Because you have that ability to see the best in people and I don't know a single person you hate that is still in life because you are such an angel.</span></p>
+              </div>
+            </details>
+          </li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-little" aria-labelledby="tab-little" tabindex="0">
+        <ul>
+          <li class="item">
+            <h3>Your eyes</h3>
+            <p>Whenever I look into your eyes, I get lost in the reflection of the moon and it feels as if the Earth stops spinning. I love the blue that shines in the sun and the little eye rolls and side-eyes you give me when i'm trying to ragebait you or be funny because that's my way of showing you just how much I love you.</p>
+          </li>
+          <li class="item">
+            <h3>Night calls</h3>
+            <p>I love all of the calls we have together, whether that is sitting there just enjoying the comfort within each others company,
+              or doing something together like playing Minecraft or watching a movie on scenify or even just sleeping on call together.
+              Whether it's a catchup of our days and I get to sit and listen to yours or I sit there listening to you sing I could never ask for anything more.
+              I love having you there knowing I can tell you anything I would like without feeling judged or loved any less.</p>
+          </li>
+          <li class="item">
+            <h3>Our place</h3>
+            <p class="meta">Felixstowe Beach</p>
+            <p>I miss when we used to sit on the beach together and not care who saw us, when we sat in the flower garden in the well where your aunt was proposed to. I can't wait until you're back for Christmas so we can go again and just sit together and tlak together like we always do, although it may be a little cold.
+              I love having you as my best friend, I'm more grateful than you could ever know.
+            </p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-dates" aria-labelledby="tab-dates" tabindex="0">
+        <ul>
+          <li class="item">
+            <h3>The day we met</h3>
+            <p class="meta">6th August</p>
+            <p>The day where we first met and had an actual conversation. I still remember the exact outfit with your Mercedes shirt and your flared jeans, looking as beautiful as ever. I still can't believe you didn't pick up on any of the little signals I was giving you to show I was interested in you, but here we are.</p>
+          </li>
+          <li class="item">
+            <h3>Our first date</h3>
+            <p class="meta">16th August</p>
+            <p>When you picked me up because of how much of a bum I was and we went to watch Odyssy at the cinema.
+              I still remember how nervous I was and how much I was panicking that you wouldn't like the gifts I had got you and how sweaty my hands were when I was trying to reach for your hand.
+              I still remember how I jumped when the giant screamed and how you laughed because you jumped too and I thought it was you laughing at me.
+              I still regret I didn't take you out for dinner to somewhere nice even though I loved our walk more than anything,
+              where we had the conversation for hours about the funeral business we would start and how we lay on the grass hill and I explained to you about the star constellations and pointed out all the satellites that went past.
+              I still remember how happy I felt afterwards and worried you didn't like me the way I liked you. I remember the little kiss on your forehead I gave you before you left and how I wished you a safe journey and how we talked about meeting up again.</p>
+          </li>
+          <li class="item">
+            <h3>The day I finally had the balls</h3>
+            <p class="meta">22nd August</p>
+            <p>I still remember being unsure of how much you actually liked me. God how I long to feel the feeling of our first kiss again, with you sitting on my lap and the butterflies in my stomach I honestly thought youd be able to feel with how bad they were.
+              Honestly, my biggest regret of our relationship so far is how badly I asked you out by saying I will just go around telling everyone you're my gilfriend. I can't wait for you to be back for Christmas so I can ask properly with the big plan I have. No hints though mwahahha.
+            </p>
+          </li>
+          <li class="item">
+            <h3>The big plan for Christmas</h3>
+            <p> Bahaha you wish I'd tell you
+            </p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-letters" aria-labelledby="tab-letters" tabindex="0">
+        <p class="lt-intro">Each one is for a different moment. Open the one that fits, whenever you need it.</p>
+        <div class="lt-progress">
+          <p class="lt-count" id="ltCount">0 of 10 opened</p>
+          <span class="lt-bar" aria-hidden="true"><span id="ltFill"></span></span>
+        </div>
+        <ul class="lt-grid">
+          <li>
+            <button class="lt-card" type="button" data-letter="miss" aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+              </span>
+              <span class="lt-title">Open when you miss me</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>My favourite person,</p>
+              <p>If you're reading this, I hope you know that I probably miss you just as much as you miss me. I wish I could be there with you right now, whether that's giving you a hug, holding your hand or just sitting next to you doing absolutely nothing.</p>
+              <p>Even when we're not together, you're never far from my thoughts. I find myself thinking about the little things you do, the conversations we have and all the moments that make me smile.</p>
+              <p>Distance doesn't change how I feel about you. If anything, it reminds me how lucky I am to have someone I want to spend so much time with.</p>
+              <p>Until I can see you again, imagine me giving you the biggest hug.</p>
+              <p>I love you.</p>
+            </template>
+          </li>
+          <li>
+            <button class="lt-card" type="button" data-letter="bad-day" aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1 0 7z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></svg></span>
+              </span>
+              <span class="lt-title">Open when you've had a bad day</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>Hey you,</p>
+              <p>I don't know exactly what's happened today, but I want you to take a moment and breathe.</p>
+              <p>Whatever has gone wrong, whatever has annoyed you or whatever has made today difficult, it doesn't change how amazing you are.</p>
+              <p>You don't have to have everything figured out. You don't have to be productive every second of the day, and you certainly don't have to pretend you're okay when you're not.</p>
+              <p>I wish I could take away whatever is bothering you, but if I can't, I hope I can at least remind you that you don't have to deal with everything alone.</p>
+              <p>Tomorrow is another day, and I'll be here through the good ones and the bad ones.</p>
+              <p>Be kind to yourself. You deserve it.</p>
+              <p>I love you.</p>
+            </template>
+          </li>
+          <li>
+            <button class="lt-card" type="button" data-letter="cant-sleep" aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 4v3M15.5 5.5h3"/></svg></span>
+              </span>
+              <span class="lt-title">Open when you can't sleep</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>Hello sleepyhead,</p>
+              <p>If you're reading this, I'm guessing sleep isn't going particularly well.</p>
+              <p>I wish I could be next to you right now, cuddling you until you finally drift off. I'd probably tell you to stop looking at your phone, even though I'm the one who made you open this letter.</p>
+              <p>I hope your mind gives you a little break tonight. You don't need to worry about tomorrow just yet, and you don't need to figure everything out at this exact moment.</p>
+              <p>Just get comfortable, take a deep breath and remember that you're loved.</p>
+              <p>Imagine me giving you a kiss on the forehead and telling you everything can wait until morning.</p>
+              <p>Now put your phone down and get some sleep.</p>
+              <p>Goodnight, beautiful.</p>
+            </template>
+          </li>
+          <li>
+            <button class="lt-card" type="button" data-letter="how-much" aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/></svg></span>
+              </span>
+              <span class="lt-title">Open when you need reminding how much I love you</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>My love,</p>
+              <p>I hope you never have to question how much you mean to me, but just in case you do, I wanted to put it into words.</p>
+              <p>I love your personality, your smile, your laugh and all the little things you probably don't even realise I notice.</p>
+              <p>I love spending time with you, whether we're doing something exciting or just sitting together doing nothing.</p>
+              <p>You make ordinary moments feel special, and I genuinely look forward to seeing you, talking to you and making more memories with you.</p>
+              <p>I don't just love you for the big moments. I love the everyday moments too.</p>
+              <p>There are so many things I could write here, but I don't think I'd ever find enough words to explain it properly.</p>
+              <p>So, for now, just remember this: I choose you, I appreciate you, and I love you more than you know.</p>
+            </template>
+          </li>
+          <li>
+            <button class="lt-card" type="button" data-letter="insecure" aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.3"/><circle cx="12" cy="6.2" r="2.6"/><circle cx="12" cy="17.8" r="2.6"/><circle cx="6.2" cy="12" r="2.6"/><circle cx="17.8" cy="12" r="2.6"/></svg></span>
+              </span>
+              <span class="lt-title">Open when you're feeling insecure</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>Hey beautiful,</p>
+              <p>I wish you could see yourself through my eyes for just a moment.</p>
+              <p>I know there might be days when you don't feel particularly confident, when you question yourself or when you focus on things you wish you could change.</p>
+              <p>But I hope you never let those thoughts convince you that you're anything less than wonderful.</p>
+              <p>You don't need to look a certain way, act a certain way or be anything other than yourself to be loved by me.</p>
+              <p>I notice so many little things about you that I adore, and I wish you could see just how lovely you are.</p>
+              <p>Please don't be too hard on yourself. You're allowed to have bad days, you're allowed to feel insecure, and you're allowed to need reassurance.</p>
+              <p>I'll always be happy to remind you how special you are.</p>
+              <p>I love you exactly as you are.</p>
+            </template>
+          </li>
+          <li>
+            <button class="lt-card" type="button" data-letter="laugh" aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14.5a5 5 0 0 0 8 0"/><path d="M9 9.5v.01M15 9.5v.01"/></svg></span>
+              </span>
+              <span class="lt-title">Open when you need a laugh</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>Right, firstly, why are you sad? Secondly, why are you reading a letter from me instead of letting me annoy you in person?</p>
+              <p>I would apologise for the terrible jokes I'm about to make, but we both know I probably won't.</p>
+              <p>I hope you're smiling by now, even if it's just a little bit.</p>
+              <p>If not, I reserve the right to keep trying until I succeed. I might have to resort to embarrassing myself, making stupid faces or saying something so ridiculous that you can't help but laugh.</p>
+              <p>I hope you know that one of my favourite things is making you smile.</p>
+              <p>Even if I am occasionally the reason you're rolling your eyes.</p>
+              <p>Now go and smile for me. That's an order (not really).</p>
+              <p>Love you, idiot.</p>
+            </template>
+          </li>
+          <li>
+            <button class="lt-card" type="button" data-letter="good-day" aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span>
+              </span>
+              <span class="lt-title">Open when you're having a really good day</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>MY FAVOURITE GIRL!</p>
+              <p>If you're having an amazing day, I hope you're enjoying every second of it.</p>
+              <p>I hope you're smiling, laughing and making the most of whatever is happening. I wish I could be there to celebrate with you, but even if I'm not, knowing you're happy makes me happy too.</p>
+              <p>I never want you to feel like you have to save the good moments for when we're together. Enjoy them, celebrate them and make memories.</p>
+              <p>I hope there are a million more days like this waiting for you.</p>
+              <p>And when you have something exciting to tell me, I want to hear absolutely everything. Even the tiny details.</p>
+              <p>Keep smiling, beautiful. You deserve all the happiness in the world.</p>
+              <p>I love you!</p>
+            </template>
+          </li>
+          <li>
+            <button class="lt-card" type="button" data-letter="apart" aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 11l7 2.5L13 21z"/><path d="M10 13.5L21 3"/></svg></span>
+              </span>
+              <span class="lt-title">Open when we're apart</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>Hey my love,</p>
+              <p>Sometimes being apart is rubbish. I'd much rather be spending time with you than counting down until I get to see you again.</p>
+              <p>But I think there's something quite special about having someone you look forward to seeing so much.</p>
+              <p>Every goodbye comes with another hello waiting for us, and every time we see each other again, I'm reminded how much I love being around you.</p>
+              <p>While we're apart, I hope you remember that we're still making something special together, even when we're not physically next to each other.</p>
+              <p>There are so many places I want to go with you, things I want to experience and memories I want us to make.</p>
+              <p>This is only a little part of our story.</p>
+              <p>I'll see you soon, and I can't wait to hold you again.</p>
+              <p>I love you.</p>
+            </template>
+          </li>
+          <li>
+            <button class="lt-card" type="button" data-letter="anniversary" aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M9 4.5l1.5-2h3l1.5 2-3 3.5z"/></svg></span>
+              </span>
+              <span class="lt-title">Open on our anniversary</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>Happy anniversary, my love.</p>
+              <p>I wanted to write this because I never want to take what we have for granted.</p>
+              <p>When I think about us, I think about all the little moments that have made me smile, the things we've experienced together and all the memories that have become special to me.</p>
+              <p>I'm so grateful that I get to call you my girlfriend.</p>
+              <p>You've brought so much happiness into my life, and I love that we get to keep discovering new things about each other.</p>
+              <p>I don't know exactly what the future holds, but I know I want to keep making memories with you. More dates, more laughs, more adventures and plenty more ordinary days together.</p>
+              <p>Thank you for being you, and thank you for being part of my life.</p>
+              <p>Here's to us, and to everything still to come.</p>
+              <p>I love you.</p>
+            </template>
+          </li>
+          <li>
+            <button class="lt-card" type="button" data-letter="need-me" aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M12 17.5s-2.5-1.5-2.5-3.2a1.4 1.4 0 0 1 2.5-.8 1.4 1.4 0 0 1 2.5.8c0 1.7-2.5 3.2-2.5 3.2z"/></svg></span>
+              </span>
+              <span class="lt-title">Open when you need me</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>My love,</p>
+              <p>If you're opening this, I hope you know that you can always come to me.</p>
+              <p>You don't need to wait for the perfect moment, find the perfect words or pretend that everything is okay.</p>
+              <p>If you need to talk, I'll listen. If you need a distraction, I'll do my best to make you smile. If you need a hug, I'll give you the longest one possible.</p>
+              <p>You never have to feel like you're bothering me by needing someone.</p>
+              <p>I want to be there for you, not just when everything is going well, but when things are difficult too.</p>
+              <p>I might not always have the right answers, but I will always care, and I'll always try.</p>
+              <p>Whatever you're going through, you don't have to face it alone.</p>
+              <p>I'm here. Always.</p>
+              <p>I love you.</p>
+            </template>
+          </li>
+          <li class="lt-final">
+            <button class="lt-card" type="button" data-letter="final" data-final aria-haspopup="dialog">
+              <span class="lt-env" aria-hidden="true">
+                <span class="lt-env-back"></span><span class="lt-env-paper"></span><span class="lt-env-front"></span>
+                <span class="lt-env-flap"></span>
+                <span class="lt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg class="i-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+              </span>
+              <span class="lt-title">Open when you've read all the others</span>
+              <span class="lt-status"></span>
+            </button>
+            <template>
+              <p>Well, you've made it through all of them.</p>
+              <p>I hope somewhere in these letters you've found a little reminder of how much you mean to me.</p>
+              <p>I know I could have just told you all of these things, but I wanted to make something that you could come back to whenever you needed it.</p>
+              <p>Something that would still be here on the days when I'm not beside you, when you need a smile, when you need reassurance or when you simply want to feel a little closer to me.</p>
+              <p>I hope you know how much thought has gone into this, and how much I love you.</p>
+              <p>This website is just a little collection of things that remind me of us, but my favourite part of it will always be you.</p>
+              <p>Here's to all the memories we've made, and all the ones we haven't made yet.</p>
+              <p>I love you. More than words can explain.</p>
+            </template>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="surprise">
+      <button class="surprise-btn" id="surpriseBtn" type="button">Press for a surprise</button>
+      <p class="surprise-msg" id="surpriseMsg" aria-live="polite" hidden></p>
+    </div>
+
+  </div>
+
+  <button class="close-fab" id="closeBtn" type="button" hidden>Close the letter</button>
+</main>
+
+<div class="letter-view" id="letterView" role="dialog" aria-modal="true" aria-labelledby="lvTitle" hidden>
+  <div class="lv-inner">
+    <div class="lv-bar"><button class="back" type="button" data-lv-close>&larr; Back to the letters</button></div>
+    <p class="lv-title" id="lvTitle"></p>
+    <div class="lv-stage" id="lvStage">
+      <div class="envelope lv-envelope" id="lvEnvelope" aria-hidden="true">
+        <span class="env-back"></span>
+        <span class="env-letter"></span>
+        <span class="env-front"></span>
+        <span class="env-to">For you</span>
+        <span class="env-flap"></span>
+        <span class="env-seal" id="lvSeal"></span>
+      </div>
+    </div>
+    <article class="letter lv-paper" id="lvPaper" tabindex="-1" hidden></article>
+    <p class="lv-end" id="lvEnd" hidden><button class="back" type="button" data-lv-close>&larr; Back to the letters</button></p>
+  </div>
+</div>
+
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<button class="sound-btn" id="soundBtn" type="button" aria-label="Sound" aria-pressed="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>
+    <g class="waves"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g>
+    <path class="off-mark" d="M16 9.5l5 5M21 9.5l-5 5"/>
+  </svg>
+</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
